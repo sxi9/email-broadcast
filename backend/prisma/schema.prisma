@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model EmailLog {
+  id             Int       @id @default(autoincrement())
+  subject        String
+  recipientEmail String    @map("recipient_email")
+  status         String    // 'SENT' or 'FAILED'
+  errorMessage   String?   @map("error_message")
+  batchId        String    @map("batch_id")
+  bodyHtml       String    @map("body_html")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@map("email_logs")
+}
